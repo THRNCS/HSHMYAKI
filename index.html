@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeedea">
+  <meta name="description" content="Meet Hashimiyaki: a crispy hashbrown inspired by the savory sauces and toppings of Japanese okonomiyaki.">
+  <title>Hashimiyaki — Hashbrown meets Okonomiyaki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #eeedea;
+      --white: #f8f7f5;
+      --ink: #292524;
+      --muted: #706b69;
+      --green: #bf0811;
+      --green-dark: #97070e;
+      --orange: #bf0811;
+      --yellow: #f1dcdd;
+      --line: rgba(41, 37, 36, .15);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--yellow); color: var(--ink); }
+
+    .topline {
+      padding: 9px 20px;
+      background: var(--green);
+      color: #fffaf9;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .header {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8%;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+    .brand-logo {
+      display: block;
+      width: clamp(128px, 16vw, 178px);
+      height: auto;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      color: #52564c;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .nav a:hover { color: var(--orange); }
+
+    .hero {
+      display: grid;
+      min-height: 590px;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4%;
+      padding: 55px 8% 65px;
+      overflow: hidden;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 22px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 21px 0 19px;
+      font-family: var(--serif);
+      font-size: clamp(56px, 7.3vw, 91px);
+      font-weight: 600;
+      letter-spacing: -.075em;
+      line-height: .98;
+    }
+    h1 em { color: var(--orange); font-weight: 500; }
+    .hero-copy > p {
+      max-width: 430px;
+      margin-bottom: 25px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+    .hero-link {
+      display: inline-flex;
+      min-height: 47px;
+      align-items: center;
+      gap: 11px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      transition: background .2s, transform .2s;
+    }
+    .hero-link:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .hero-link span { font-size: 16px; }
+    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 30px; color: var(--muted); font-size: 10px; }
+    .note-mark { color: #bb7631; font-size: 17px; }
+
+    .hero-art {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      margin-right: -6%;
+    }
+    .dish-illustration {
+      position: absolute;
+      inset: 1%;
+      background: transparent;
+    }
+    .dish-illustration img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .summary-strip {
+      display: flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(15px, 5vw, 62px);
+      padding: 12px 20px;
+      background: var(--yellow);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .summary-strip span { font-size: 15px; }
+
+    .section { padding: 94px 8%; }
+    .intro {
+      display: grid;
+      grid-template-columns: .85fr 1fr;
+      align-items: center;
+      gap: 10%;
+      background: var(--white);
+    }
+    .intro-card {
+      position: relative;
+      display: grid;
+      min-height: 340px;
+      place-items: center;
+      overflow: hidden;
+      background: transparent;
+    }
+    .mini-illustration {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .intro-label {
+      position: absolute;
+      right: 4%;
+      bottom: 8%;
+      display: grid;
+      width: 83px;
+      height: 83px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--orange);
+      color: white;
+      font-family: var(--serif);
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.2;
+      text-align: center;
+      transform: rotate(8deg);
+    }
+    h2 {
+      margin: 16px 0;
+      font-family: var(--serif);
+      font-size: clamp(35px, 4.5vw, 56px);
+      font-weight: 600;
+      letter-spacing: -.06em;
+      line-height: 1.08;
+    }
+    h2 em { color: var(--orange); font-weight: 500; }
+    .copy p {
+      max-width: 475px;
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+    .context-note {
+      margin-top: 23px;
+      padding: 15px 17px;
+      border-left: 2px solid var(--yellow);
+      background: var(--paper);
+      color: #55594e;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .ingredients { background: var(--paper); }
+    .section-heading { max-width: 570px; margin-bottom: 34px; }
+    .section-heading h2 { margin-bottom: 11px; }
+    .section-heading > p { max-width: 450px; margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .ingredient-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .ingredient {
+      min-height: 222px;
+      padding: 24px 23px 22px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+    .ingredient-icon {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      background: #f1dcdd;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 17px;
+    }
+    .ingredient h3 { margin-bottom: 8px; font-family: var(--serif); font-size: 20px; font-weight: 600; }
+    .ingredient p { margin-bottom: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
+    .ingredient small { display: block; margin-top: 10px; color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+    .method {
+      display: grid;
+      grid-template-columns: .86fr 1fr;
+      align-items: start;
+      gap: 10%;
+      background: #e4e2df;
+    }
+    .method-heading { position: sticky; top: 25px; }
+    .method-heading h2 { max-width: 390px; }
+    .method-heading p { max-width: 370px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .steps { display: grid; gap: 0; }
+    .step {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 15px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+    .step-number {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border: 1px solid rgba(191, 8, 17, .35);
+      border-radius: 50%;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 15px;
+    }
+    .step h3 { margin: 3px 0 7px; font-family: var(--serif); font-size: 19px; font-weight: 600; }
+    .step p { max-width: 400px; margin-bottom: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+
+    .flavor {
+      display: grid;
+      grid-template-columns: 1fr .85fr;
+      align-items: center;
+      gap: 9%;
+      background: var(--green);
+      color: #fffaf9;
+    }
+    .flavor .eyebrow { color: var(--yellow); }
+    .flavor h2 { max-width: 550px; }
+    .flavor-copy > p { max-width: 500px; color: rgba(255,250,249,.78); font-size: 13px; line-height: 1.9; }
+    .flavor-list { display: grid; gap: 0; }
+    .flavor-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 17px 0;
+      border-bottom: 1px solid rgba(255,255,255,.25);
+      font-size: 12px;
+    }
+    .flavor-row strong { color: var(--yellow); font-family: var(--serif); font-size: 17px; font-weight: 500; }
+    .finish-note { margin: 18px 0 0; color: rgba(255,250,249,.78); font-size: 10px; line-height: 1.7; }
+
+    footer {
+      display: flex;
+      min-height: 90px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 8%;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 10px;
+    }
+    footer .brand-logo { width: clamp(135px, 15vw, 170px); }
+    footer a:last-child:hover { color: var(--yellow); }
+
+    @media (min-width: 1450px) {
+      .header, .hero, .section, footer { padding-right: max(8%, calc((100% - 1220px) / 2)); padding-left: max(8%, calc((100% - 1220px) / 2)); }
+    }
+    @media (max-width: 800px) {
+      .header { padding-right: 5%; padding-left: 5%; }
+      .hero, .section { padding-right: 5%; padding-left: 5%; }
+      .hero { min-height: 500px; gap: 2%; }
+      .hero-art { margin-right: -10%; }
+      .ingredient { padding-right: 17px; padding-left: 17px; }
+      .method, .flavor { gap: 6%; }
+      footer { padding-right: 5%; padding-left: 5%; }
+    }
+    @media (max-width: 600px) {
+      .topline { font-size: 8px; }
+      .header { min-height: 66px; }
+      .nav { gap: 12px; font-size: 10px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 8px; padding-top: 48px; padding-bottom: 25px; }
+      h1 { font-size: clamp(61px, 15vw, 82px); }
+      .hero-copy > p { font-size: 13px; }
+      .hero-note { margin-top: 22px; }
+      .hero-art { margin: 10px -5% 0 0; }
+      .summary-strip { gap: 12px; font-size: 8px; letter-spacing: .06em; }
+      .summary-strip span { font-size: 12px; }
+      .section { padding-top: 65px; padding-bottom: 65px; }
+      .intro, .method, .flavor { grid-template-columns: 1fr; gap: 30px; }
+      .intro-card { min-height: 0; aspect-ratio: 3 / 2; }
+      .intro-label { width: 72px; height: 72px; font-size: 12px; }
+      .ingredient-grid { grid-template-columns: 1fr; gap: 10px; }
+      .ingredient { min-height: 0; padding: 19px; }
+      .ingredient-icon { margin-bottom: 13px; }
+      .method-heading { position: static; }
+      .flavor-row { font-size: 11px; }
+      footer { align-items: flex-start; flex-direction: column; padding-top: 25px; padding-bottom: 25px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">A crispy hashbrown, with an okonomiyaki twist</div>
+
+  <header class="header">
+    <a class="brand" href="#" aria-label="Hashimiyaki home"><img class="brand-logo" src="assets/hashimiyaki-wordmark.png" alt="Hashimiyaki"></a>
+    <nav class="nav" aria-label="Page navigation">
+      <a href="#about">Idea</a>
+      <a href="#ingredients">Ingredients</a>
+      <a href="#method">Method</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">Hashbrown meets okonomiyaki</span>
+        <h1 id="hero-title">Meet<br><em>Hashimiyaki.</em></h1>
+        <p>A golden, crispy hashbrown meets the savory flavors of Japanese okonomiyaki. Think crisp-edged potato, a sweet-savory sauce, creamy mayo, and the toppings you love.</p>
+        <a class="hero-link" href="#about">Get to know the dish <span aria-hidden="true">↓</span></a>
+        <div class="hero-note"><span class="note-mark" aria-hidden="true">✳</span> A playful fusion, best served hot and crisp.</div>
+      </div>
+      <div class="hero-art">
+        <div class="dish-illustration">
+          <img src="assets/hashimiyaki-cutout.png" alt="Hashimiyaki topped with savory okonomiyaki sauce, Japanese mayonnaise, aonori and bonito flakes">
+        </div>
+      </div>
+    </section>
+
+    <div class="summary-strip" aria-label="Crispy potato, savory toppings, Japanese-inspired">
+      <span aria-hidden="true">✳</span> Crispy potato <span aria-hidden="true">✳</span> Savory toppings <span aria-hidden="true">✳</span> Japanese-inspired
+    </div>
+
+    <section class="section intro" id="about" aria-labelledby="about-title">
+      <div class="intro-card">
+        <img class="mini-illustration" src="assets/hashimiyaki-cutout.png" alt="Hashimiyaki topped with savory sauce, Japanese mayonnaise, seaweed and bonito flakes" loading="lazy">
+        <span class="intro-label">two ideas,<br>one bite</span>
+      </div>
+      <div class="copy">
+        <span class="eyebrow">The idea</span>
+        <h2 id="about-title">A hashbrown<br>with an <em>okonomi</em> twist.</h2>
+        <p>Hashimiyaki starts with a familiar hashbrown: shredded potato cooked until the outside is crisp and golden. Then it borrows the savory finish of okonomiyaki, the Japanese-style savory pancake.</p>
+        <p>That means a balance of rich, tangy sauce and creamy mayonnaise, with toppings like scallions, aonori seaweed, or bonito flakes if you like. The result is its own potato-forward dish—not a traditional okonomiyaki.</p>
+        <div class="context-note"><strong>A little context:</strong> Okonomiyaki has different regional styles and recipes. Hashimiyaki is a playful hashbrown variation inspired by its savory flavors and toppings.</div>
+      </div>
+    </section>
+
+    <section class="section ingredients" id="ingredients" aria-labelledby="ingredients-title">
+      <div class="section-heading">
+        <span class="eyebrow">What goes into it</span>
+        <h2 id="ingredients-title">Simple base.<br><em>Big flavor.</em></h2>
+        <p>There isn't one fixed recipe. This is the basic idea, with room to make each hashimiyaki your own.</p>
+      </div>
+      <div class="ingredient-grid">
+        <article class="ingredient">
+          <span class="ingredient-icon" aria-hidden="true">01</span>
+          <h3>The potato</h3>
+          <p>Shredded potato seasoned simply and pressed into a patty. A hot pan helps the outside turn crisp and browned.</p>
+          <small>The crispy foundation</small>
+        </article>
+        <article class="ingredient">
+          <span class="ingredient-icon" aria-hidden="true">02</span>
+          <h3>The savory finish</h3>
+          <p>Okonomiyaki-style sauce brings a sweet, tangy, savory flavor. Japanese mayonnaise adds a rich, creamy contrast.</p>
+          <small>Saucy meets creamy</small>
+        </article>
+        <article class="ingredient">
+          <span class="ingredient-icon" aria-hidden="true">03</span>
+          <h3>The toppings</h3>
+          <p>Scallions, aonori seaweed, and bonito flakes are familiar options. Pick a few, or keep it as simple as you like.</p>
+          <small>Finish your way</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="section method" id="method" aria-labelledby="method-title">
+      <div class="method-heading">
+        <span class="eyebrow">From potato to plate</span>
+        <h2 id="method-title">Crisp first.<br><em>Sauce after.</em></h2>
+        <p>The point is the contrast: a hot, crunchy potato base under a savory, creamy finish. Add the toppings just before serving to keep that crisp texture.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <div>
+            <h3>Prep the potato</h3>
+            <p>Shred the potato and remove excess moisture. Season to taste, then shape it into a compact patty.</p>
+          </div>
+        </article>
+        <article class="step">
+          <span class="step-number">02</span>
+          <div>
+            <h3>Cook until golden</h3>
+            <p>Pan-fry over medium heat until the outside is browned and crisp and the center is cooked through. Turn carefully so it holds together.</p>
+          </div>
+        </article>
+        <article class="step">
+          <span class="step-number">03</span>
+          <div>
+            <h3>Add the okonomiyaki touch</h3>
+            <p>Brush or drizzle with okonomiyaki sauce, add Japanese mayonnaise, then finish with your choice of toppings.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section flavor" aria-labelledby="flavor-title">
+      <div class="flavor-copy">
+        <span class="eyebrow">The best bit</span>
+        <h2 id="flavor-title">Crunchy, savory,<br>and a little tangy.</h2>
+        <p>Each bite brings together crisp potato, a tender middle, punchy sauce, and a cool creamy finish. Add scallions or seaweed for a fresh, savory lift.</p>
+      </div>
+      <div>
+        <div class="flavor-list">
+          <div class="flavor-row"><span>Texture</span><strong>Crisp outside, soft inside</strong></div>
+          <div class="flavor-row"><span>Flavor</span><strong>Savory, tangy, creamy</strong></div>
+          <div class="flavor-row"><span>Best enjoyed</span><strong>Hot, soon after cooking</strong></div>
+        </div>
+        <p class="finish-note">Bonito flakes are fish-based. For a vegetarian version, leave them off and check the labels on sauces and mayonnaise.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#" aria-label="Hashimiyaki home"><img class="brand-logo" src="assets/hashimiyaki-wordmark.png" alt="Hashimiyaki"></a>
+    <span>Hashbrown × okonomiyaki. That's the whole delicious idea.</span>
+    <a href="#hero-title">Back to top ↑</a>
+  </footer>
+</body>
+</html>
